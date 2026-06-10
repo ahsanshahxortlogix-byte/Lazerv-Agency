@@ -16,14 +16,22 @@
 
     <nav>
         <h1>lazarev.</h1>
-        <div class="nav-part2">
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-part2" id="navMenu">
             <div class="nav-elem">
                 <h4>case studies</h4>
                 <h5> <span>case studies</span></h5>
             </div>
             <div class="nav-elem">
                 <h4>areas of experties </h4>
-                <h5><span>AI 7 ML</span></h5>
+                <h5><span>AI & ML</span></h5>
                 <h5><span>fintech</span></h5>
                 <h5><span>real estate</span></h5>
                 <h5><span> e-commerce</span></h5>
@@ -56,21 +64,38 @@
                 <h5><span></span></h5>
                 <h5><span>web 3</span></h5>
             </div>
-
-
-
-
-
         </div>
-        <button>let's talk <svg width="50" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="50" cy="50" r="45" fill="#4CAF50" />
 
+        <button id="talkBtn" class="premium-btn">
+            <span>Let's Talk</span>
+            <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#4CAF50" />
                 <path d="M35 65 L40 70 L65 45 L60 40 Z M68 37 L73 42 L78 37 L73 32 Z" fill="white" />
                 <path d="M35 65 L32 73 L40 70 Z" fill="white" />
-            </svg></button>
+            </svg>
+        </button>
 
         <div id="nav-bottom"></div>
 
+        <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+            <input type="hidden" name="access_key" value="754019a7-2998-479a-b08e-513f32872f09">
+            <div class="input-group">
+                <input type="text" name="name" required placeholder="Your Name">
+            </div>
+            <div class="input-group">
+                <input type="email" name="email" required placeholder="Your Email">
+            </div>
+            <div class="input-group">
+                <input type="tel" name="phone" required placeholder="Phone Number">
+            </div>
+            <div class="input-group">
+                <input type="text" name="address" required placeholder="Your Address">
+            </div>
+            <div class="input-group">
+                <textarea name="message" rows="4" placeholder="Your Message or Project Details" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Details</button>
+        </form>
     </nav>
 
     <div id="main">
@@ -140,7 +165,7 @@
             </div>
 
             <div class="right-elem">
-                <h2> how to design an AI interface user  <br> in 2026</h2>
+                <h2> how to design an AI interface user <br> in 2026</h2>
                 <img src="assets-images/diamond-scrol.png" alt="">
             </div>
 
@@ -150,9 +175,9 @@
     </div>
     </div>
 
-<div id="page3">
+    <div id="page3">
         <div class="page3-center">
-    <video muted loop src="assets-videos/digital-design-products-agency.mp4"></video>
+            <video muted loop src="assets-videos/digital-design-products-agency.mp4"></video>
             <div class="icon"><i class="fa-solid fa-circle-play"></i></div>
             <h5>watch showreel</h5>
         </div>

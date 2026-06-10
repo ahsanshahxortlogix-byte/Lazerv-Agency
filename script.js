@@ -1,7 +1,52 @@
+const talkBtn = document.getElementById('talkBtn');
+const contactForm = document.getElementById('contactForm');
+const magneticBtn = document.querySelector('.magnetic-btn');
+
+talkBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    contactForm.classList.add('active');
+});
+
+if (magneticBtn) {
+    magneticBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        contactForm.classList.add('active');
+    });
+}
+
+document.addEventListener('click', (e) => {
+    const isOutside = !contactForm.contains(e.target)
+        && e.target !== talkBtn
+        && e.target !== magneticBtn
+        && !magneticBtn?.contains(e.target);
+    if (isOutside) {
+        contactForm.classList.remove('active');
+    }
+});
+
+// ── Mobile menu toggle ──────────────────────────────────────
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const navMenu = document.getElementById('navMenu');
+
+if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && e.target !== mobileMenuBtn) {
+            navMenu.classList.remove('open');
+        }
+    });
+}
+
+// ── Nav hover animation (desktop only) ─────────────────────
 function navAnimation() {
-    let nav = document.querySelector("nav")
+    let nav = document.querySelector("nav");
 
     nav.addEventListener("mouseenter", function () {
+        if (window.innerWidth <= 768) return;
         let tl = gsap.timeline();
 
         tl.to("#nav-bottom", {
@@ -23,6 +68,7 @@ function navAnimation() {
     });
 
     nav.addEventListener("mouseleave", function () {
+        if (window.innerWidth <= 768) return;
         let tl = gsap.timeline();
 
         tl.to(".nav-part2 h5 span", {
@@ -45,39 +91,36 @@ function navAnimation() {
 }
 navAnimation();
 
+// ── Loading animation ───────────────────────────────────────
 function loadingAnimation() {
-    var tl = gsap.timeline()
+    var tl = gsap.timeline();
     tl.from("#page1", {
         opacity: 0,
         duration: 0.3,
         delay: 0.2
-    })
+    });
 
     tl.from("#page1", {
         transform: "scaleX(0.7) scaleY(0.2) translateY(80%)",
         borderRadius: "200px",
         duration: 2,
         ease: "expo.out"
+    });
 
-    })
     tl.from("nav", {
         opacity: 0
-    })
+    });
 
     tl.from("#page1 h1, #page1 p, #page1 div", {
         opacity: 0,
         duration: 0.5,
         stagger: 0.2
-
-    })
-
-
+    });
 }
 
 loadingAnimation();
 
-
-
+// ── Page 2 hover animation ──────────────────────────────────
 function page2Animation() {
     let rightElems = document.querySelectorAll(".right-elem");
 
@@ -87,29 +130,27 @@ function page2Animation() {
             gsap.to(elem.childNodes[3], {
                 opacity: 1,
                 scale: 1
-            })
-        })
+            });
+        });
 
         elem.addEventListener("mouseleave", function () {
             gsap.to(elem.childNodes[3], {
                 opacity: 0,
                 scale: 0
-            })
-        })
+            });
+        });
 
         elem.addEventListener("mousemove", function (dets) {
             gsap.to(elem.childNodes[3], {
                 x: dets.x - elem.getBoundingClientRect().x,
                 y: dets.y - elem.getBoundingClientRect().y - 210
-
-            })
-
-        })
-
-    })
+            });
+        });
+    });
 }
 page2Animation();
 
+// ── Page 3 video animation ──────────────────────────────────
 document.addEventListener("DOMContentLoaded", function () {
     function page3videoAnimation() {
         let page3Center = document.querySelector(".page3-center");
@@ -135,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     transform: "scale(0.7)",
                     opacity: 0,
                     borderRadius: "30px",
-                    zIndex: -1,  
+                    zIndex: -1,
                     duration: 0.5,
                     ease: "power2.out"
                 });
@@ -145,24 +186,24 @@ document.addEventListener("DOMContentLoaded", function () {
     page3videoAnimation();
 });
 
-
+// ── Page 5 video hover ──────────────────────────────────────
 function videoplay() {
-    let sections = document.querySelectorAll(".sec-right")
+    let sections = document.querySelectorAll(".sec-right");
 
     sections.forEach(function (elem) {
-        let video = elem.querySelector("video")
+        let video = elem.querySelector("video");
 
         elem.addEventListener("mouseenter", function () {
-            video.style.opacity = 1
-            video.play()
-        })
+            video.style.opacity = 1;
+            video.play();
+        });
 
         elem.addEventListener("mouseleave", function () {
-            video.style.opacity = 0
-            video.pause()
-            video.currentTime = 0
-        })
-    })
+            video.style.opacity = 0;
+            video.pause();
+            video.currentTime = 0;
+        });
+    });
 }
 
 videoplay();
